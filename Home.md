@@ -2,5 +2,27 @@
 
 
 ## Project Summary 
+This project aims to simulate a game of Connect4 using the minmax algorithm. The game is played between the user and the AI with the user going first. All the rules of the game are followed during the process (A, Ibsen, & Zhang, 2003). The purpose of the agent is to defend the player’s and to avoid losing the game. In order to check for the winning move, the agent must check diagonally, vertically and horizontally to see if the player has a possibility of having 4 disks in row, if so the agent must place a disk and stop the player form winning. 
+It was an interesting learning experience as I chose to refer to a lot of the projects which were available while trying to come up with my own approach and using simple algorithm to find the winning moves. Although, there were some limitations of this approach (as discussed later), I do feel it helped maximize my learning from this project. 
+
+
+## Requirements:
+Dn - Definite Requirements, Nn - Nice to do
+Build a game of Connect 4:
+D1. The game will be played in a grid of 7X6
+D2. 42 disks, 21 for each player
+D3. Alternate turns for each player
+D4. The player makes a move by dropping a disk in a column 
+D5. The newly dropped disk should occupy the lowest unoccupied square
+D6. Players cannot drop a disk in a column that is already full
+D7. The first player to have 4 disks in a row (horizontally, vertically or horizontally) wins the game
+D8. Command input
+D9. AI vs AI
+D10. Search agent based on MinMax algorithm
+
+N1. User against AI
+N2. Starting move is made by the user
+N3. Clicks as input
+N4. Problem based agent based on the Greedy Algorithm
 
 
