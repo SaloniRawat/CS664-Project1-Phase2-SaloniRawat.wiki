@@ -1,0 +1,67 @@
+Connect 4 is a two-player game. The game is played on a rectangular board of 7 columns with 6 squares each. Each player starts with 21 pieces each. Any player can start the game (MIT, 2010). Each player takes turn by dropping a disk into a column. The first player to get 4 pieces in a row, horizontally, vertically or diagonally wins the game. If all the disks are played and nobody gets 4 disks in a row, the game ends in a draw. (MIT, 2010) <br>
+
+## Game Design
+To address each square in the board, we will label each square as the shown in the figure below. 
+```
+a6	b6	c6	d6	e6	f6	g6
+a5	b5	c5	d5	e5	f5	g5
+a4	b4	c4	d4	e4	f4	g4
+a3	b3	c3	d3	e3	f3	g3
+a2	b2	c2	d2	e2	f2	g2
+a1	b1	c1	d1	e1	f1	g1
+```
+Fig1.1 Labeling of the board <br>
+For the ease of the programming, we will denote the moves made by the players as R and Y respectively. Each square in the board can either be empty, occupied by R or Y. (MIT, 2010) The figure below shows a winning scenario where R wins the game
+```
+_	_	_	_	_	_	_
+_	_	_	_	_	_	_
+_	_	_	_	_	_	R
+_	_	_	_	_	R	Y
+_	_	_	R	R	Y	Y
+_	_	_	R	Y	Y	R
+```
+Fig1.2 A game scenario where R wins <br>
+
+Agent
+In order to develop effective agents, we will first need to define the task environment (Russell & Norvig, 2010). The table below describes the tasks environment for the game using the PEAS (Performance, Environment, Actuators and Sensors) description. The environment properties are also defined below to have a clearer understanding of the environment.
+
+PEAS
+Agent Type	Performance Measure	Environment	Actuators	Sensors
+Connect 4	1.	Put 4 pieces in a row (either vertically, horizontally or diagonally)
+2.	Prevent opponent from doing so	1.	7 X 6 Board
+2.	21 Red Pieces
+3.	21 Yellow	Make a move	Command Entry
+
+
+Environment Properties:
+1.	Fully observable vs Partially observable
+•	The command entry will give access to the state of the entire board
+2.	Single agent vs Multi-agent
+•	Since it is a 2-player game, there are 2 agents playing against each other whether it be AI vs AI or AI vs Player
+3.	Deterministic vs Stochastic
+•	Connect 4 is a game. The opponent’s moves are unknown. However, if we know the current state and the action of the agent, we can determine the next state of the board
+4.	Episodic vs Sequential
+•	It is sequential since each move dictates the next move that needs to be made in order to win the game.
+5.	Static vs Dynamic
+•	It is static since the board doesn’t change unless a move is made
+6.	Discrete vs Continuous
+•	It is discrete as the state only changes after each move
+7.	Known vs Unknown
+•	All rules and moves are known
+
+Problem Solving Agent
+We can also define the game as a problem using the following components (Russell & Norvig, 2010):
+•	States: Location of each of the 42 pieces and empty squares in the board is included in the state. 
+•	Initial State: The board is empty, all squares are empty and all 42 pieces are available to play
+•	Action: Drop a piece down a column
+•	Transition Model: 
+o	Returns the board with the piece added after a move is made
+o	No change in State if an illegal move is made
+•	Goal Test: There are 4 pieces in a row either vertically, horizontally or diagonally
+•	Path Cost: Each move is 1 change in the board, so the path cost is 1. 
+Based on these parameters we can find a solution which will lead from initial state to the goal stage. The aim of the game is to get to the goal state before the other player, so the best solution will the one with the lowest path cost. (Russell & Norvig, 2010)
+For the purpose of this project, we will implement the Greedy algorithm. 
+Search Agent 
+Since Connect 4 is a 2 player game, we can use the MinMax algorithm, where Min represents one player and Max another. There are 42 squares that can be occupied by either R or Y. It is not possible to analyses all possible scenarios (MIT, 2010). So, to effectively search through, we will use the following heuristic evaluation function. 
+Much like the utility function, a win will evaluate higher than a draw, which must be evaluated higher than a loss (Saveski, 2009). The agent will check the board and assign values to each available move (Saveski, 2009). If the opponent has 3 pieces in a row, a value of 10 is assigned to the square that would win the game. If the opponent has 2 pieces in a row, then a value of 5 is assigned to the next square. 
+An example for a game scenario is discussed later in Appendix A which further explains the logic used to evaluate possible moves. Pseudo code is discussed in section1.4.
