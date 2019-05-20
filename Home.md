@@ -8,8 +8,6 @@ It was an interesting learning experience as I chose to refer to a lot of the pr
 
 ## Requirements:
 Dn - Definite Requirements, Nn - Nice to do
-## Build a game of Connect 4: <br><br>
-
 Definite to do: <br>
 D1. The game will be played in a grid of 7X6 <br>
 D2. 42 disks, 21 for each player <br>
